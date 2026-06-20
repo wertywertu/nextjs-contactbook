@@ -25,8 +25,8 @@ export const loginAction = async (formData: FormData) => {
 
         await setSession({ name: user.name, email: user.email, id: user.id });
     } catch (error) {
-        console.error("Login error:", error);
-        throw new Error("Failed to login");
+        console.error("Login error full:", error?.response?.data || error.message || error);
+        throw error;
     }
 
     redirect("/contact");
