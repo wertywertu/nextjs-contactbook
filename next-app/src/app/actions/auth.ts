@@ -12,11 +12,9 @@ export const loginAction = async (formData: FormData) => {
         const name = formData.get("name") as string;
         const password = formData.get("password") as string;
 
-        console.log("API_URL =", API_URL);
         const response = await axios.get(`${API_URL}/users`, {
             params: { name },
         });
-        console.log("RESPONSE =", response?.data);
 
         const user: UserType = response.data[0];
         if (!user || !user.password) throw new Error("Invalid credentials");
