@@ -27,7 +27,11 @@ export const loginAction = async (formData: FormData) => {
 
         await setSession({ name: user.name, email: user.email, id: user.id });
     } catch (error) {
-        console.error("Login error full:", error?.response?.data || error.message || error);
+        if (axios.isAxiosError(error)) {
+            console.error("Login error full:", error.response?.data);
+        } else {
+            console.error("Login error full:", error);
+        }
         throw error;
     }
 
